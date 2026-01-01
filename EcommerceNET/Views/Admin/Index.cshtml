@@ -1,0 +1,104 @@
+@model IEnumerable<EcommerceNET.Models.Commande>
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3">
+            <div class="admin-sidebar">
+                <h4 class="fw-bold mb-4 px-3">SmartAdmin</h4>
+                <nav>
+                    <a href="@Url.Action("Index", "Admin")" class="admin-nav-link active">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                    <a href="@Url.Action("Products", "Admin")" class="admin-nav-link">
+                        <i class="bi bi-box-seam"></i> Produits
+                    </a>
+                    <a href="@Url.Action("Categories", "Admin")" class="admin-nav-link">
+                        <i class="bi bi-tags"></i> Catégories
+                    </a>
+                    <a href="@Url.Action("Orders", "Admin")" class="admin-nav-link">
+                        <i class="bi bi-cart-check"></i> Commandes
+                    </a>
+                    <hr class="my-4 opacity-10">
+                    <a href="@Url.Action("Index", "Home")" class="admin-nav-link">
+                        <i class="bi bi-house"></i> Retour Boutique
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h2 class="fw-bold mb-0">Dashboard Administration</h2>
+                    <p class="text-secondary">Bienvenue dans votre espace de gestion SmartStore.</p>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="admin-card">
+                        <div class="admin-stat-label">Produits</div>
+                        <div class="admin-stat-value">@ViewBag.ProductCount</div>
+                        <a href="@Url.Action("Products", "Admin")" class="btn-admin-pill">Gérer</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="admin-card">
+                        <div class="admin-stat-label">Catégories</div>
+                        <div class="admin-stat-value">@ViewBag.CategoryCount</div>
+                        <a href="@Url.Action("Categories", "Admin")" class="btn-admin-pill">Gérer</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="admin-card">
+                        <div class="admin-stat-label">Commandes</div>
+                        <div class="admin-stat-value">@ViewBag.OrderCount</div>
+                        <a href="@Url.Action("Orders", "Admin")" class="btn-admin-pill">Gérer</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="admin-card">
+                <h4 class="fw-bold mb-4">Dernières Commandes</h4>
+                <div class="table-responsive">
+                    <table class="table admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Client</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var order in Model)
+                            {
+                                <tr>
+                                    <td>#@order.Id</td>
+                                    <td>@order.NomClient</td>
+                                    <td>@order.DateCommande.ToString("dd/MM/yyyy")</td>
+                                    <td class="fw-bold">@order.Total.ToString("C2")</td>
+                                    <td>
+                                        <span class="badge-status badge-status-delivered">Payée</span>
+                                    </td>
+                                    <td>
+                                        <a href="@Url.Action("OrderDetails", "Admin", new { id = order.Id })" class="btn-admin-pill">Détails</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

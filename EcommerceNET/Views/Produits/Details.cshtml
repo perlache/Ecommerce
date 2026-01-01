@@ -1,0 +1,175 @@
+﻿@model EcommerceNET.Models.Produit
+@{
+    ViewData["Title"] = $"{Model.Nom} - SmartStore";
+}
+
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #1d1d1f 0%, #000000 100%);
+        --glass-bg: rgba(255, 255, 255, 0.7);
+        --glass-border: rgba(255, 255, 255, 0.4);
+        --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    }
+
+    body {
+        background: #f8fafc;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    .glass-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--glass-border);
+        border-radius: 2rem;
+        box-shadow: var(--card-shadow);
+    }
+
+    .detail-img-wrapper {
+        background: white;
+        border-radius: 2rem;
+        padding: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+    }
+
+    .detail-img {
+        max-height: 500px;
+        object-fit: contain;
+    }
+
+    .price-large {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .btn-cart {
+        background: var(--primary-gradient);
+        border: none;
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 1.25rem;
+        font-weight: 700;
+        transition: transform 0.3s ease;
+    }
+
+    .btn-cart:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+        color: white;
+    }
+</style>
+
+<div class="container mt-5 pt-5 pb-5">
+    <div class="row g-5">
+        <div class="col-lg-6">
+            <div class="detail-img-wrapper glass-card">
+                <img src="@Url.Content(Model.ImageUrl ?? "/images/default.jpg")" class="detail-img img-fluid" alt="@Model.Nom">
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="ps-lg-4">
+                <nav aria-label="breadcrumb" class="mb-4">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/Home/Acheter" class="text-decoration-none">Boutique</a></li>
+                        <li class="breadcrumb-item active">@Model.Categorie?.Nom</li>
+                    </ol>
+                </nav>
+
+                <h1 class="display-4 fw-bold mb-3">@Model.Nom</h1>
+                <p class="text-muted fs-5 mb-4">@Model.Description</p>
+
+                <div class="mb-5">
+                    @if (Model.PrixPromotionnel.HasValue)
+                    {
+                        <div class="price-large">@Model.PrixPromotionnel.Value.ToString("C")</div>
+                        <div class="text-muted text-decoration-line-through fs-5">@Model.Prix.ToString("C")</div>
+                    }
+                    else
+                    {
+                        <div class="price-large">@Model.Prix.ToString("C")</div>
+                    }
+                </div>
+
+                <div class="glass-card p-4 mb-4">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="fw-bold">Quantité</div>
+                        <div class="bg-light p-1 rounded-3 d-flex align-items-center">
+                            <button class="btn btn-sm" onclick="changeQty(-1)"><i class="bi bi-dash"></i></button>
+                            <input type="number" id="quantity" value="1" min="1" max="@Model.Stock" class="form-control border-0 bg-transparent text-center fw-bold" style="width: 50px;" readonly>
+                            <button class="btn btn-sm" onclick="changeQty(1)"><i class="bi bi-plus"></i></button>
+                        </div>
+                        <div class="text-muted small ms-auto">@Model.Stock en stock</div>
+                    </div>
+
+                    @if (Model.Stock > 0)
+                    {
+                        <button class="btn-pro btn-pro-primary w-100 fs-5" id="addToCartBtn">
+                            <i class="bi bi-bag-plus me-2"></i> Ajouter au panier
+                        </button>
+                    }
+                    else
+                    {
+                        <button class="btn btn-secondary w-100 fs-5 py-3 rounded-4 disabled">
+                            Rupture de stock
+                        </button>
+                    }
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="p-3 border rounded-4 text-center">
+                            <i class="bi bi-truck fs-3 text-primary mb-2"></i>
+                            <div class="small fw-bold">Livraison Gratuite</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 border rounded-4 text-center">
+                            <i class="bi bi-shield-check fs-3 text-primary mb-2"></i>
+                            <div class="small fw-bold">Garantie 2 ans</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function changeQty(delta) {
+            const input = document.getElementById('quantity');
+            let val = parseInt(input.value) + delta;
+            if (val >= 1 && val <= parseInt(input.max)) {
+                input.value = val;
+            }
+        }
+
+        document.getElementById('addToCartBtn')?.addEventListener('click', function() {
+            const qty = document.getElementById('quantity').value;
+            const productId = @Model.Id;
+
+            fetch('/Panier/Ajouter', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ produitId: productId, quantite: parseInt(qty) })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const badge = document.getElementById('cart-badge');
+                    if (badge) {
+                        badge.textContent = data.cartCount;
+                        badge.style.display = 'inline-block';
+                    }
+                    alert('Produit ajouté au panier !');
+                }
+            });
+        });
+    </script>
+}

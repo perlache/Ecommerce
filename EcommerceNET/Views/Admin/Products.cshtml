@@ -1,0 +1,90 @@
+@model IEnumerable<EcommerceNET.Models.Produit>
+@{
+    ViewData["Title"] = "Gestion Produits";
+}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3">
+            <div class="admin-sidebar">
+                <h4 class="fw-bold mb-4 px-3">SmartAdmin</h4>
+                <nav>
+                    <a href="@Url.Action("Index", "Admin")" class="admin-nav-link">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                    <a href="@Url.Action("Products", "Admin")" class="admin-nav-link active">
+                        <i class="bi bi-box-seam"></i> Produits
+                    </a>
+                    <a href="@Url.Action("Categories", "Admin")" class="admin-nav-link">
+                        <i class="bi bi-tags"></i> Catégories
+                    </a>
+                    <a href="@Url.Action("Orders", "Admin")" class="admin-nav-link">
+                        <i class="bi bi-cart-check"></i> Commandes
+                    </a>
+                    <hr class="my-4 opacity-10">
+                    <a href="@Url.Action("Index", "Home")" class="admin-nav-link">
+                        <i class="bi bi-house"></i> Retour Boutique
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="fw-bold mb-0">Produits</h2>
+                    <p class="text-secondary">Gérez l'inventaire de votre boutique.</p>
+                </div>
+                <a href="@Url.Action("ProductCreate", "Admin")" class="btn btn-pro btn-pro-primary">
+                    <i class="bi bi-plus-lg me-2"></i>Nouveau Produit
+                </a>
+            </div>
+
+            <div class="admin-card">
+                <div class="table-responsive">
+                    <table class="table admin-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Nom</th>
+                                <th>Catégorie</th>
+                                <th>Prix</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <img src="@item.ImageUrl" alt="@item.Nom" style="height: 40px; width: 40px; object-fit: contain;">
+                                    </td>
+                                    <td class="fw-medium">@item.Nom</td>
+                                    <td>@(item.Categorie?.Nom ?? "N/A")</td>
+                                    <td class="fw-bold">@item.Prix.ToString("C2")</td>
+                                    <td>
+                                        <span class="badge-status @((item.Stock > 0) ? "badge-status-delivered" : "badge-status-pending")">
+                                            @((item.Stock > 0) ? $"En Stock ({item.Stock})" : "Rupture")
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex gap-2">
+                                            <a href="@Url.Action("ProductEdit", "Admin", new { id = item.Id })" class="btn-admin-pill">Éditer</a>
+                                            <form asp-action="ProductDelete" asp-controller="Admin" method="post" onsubmit="return confirm('Supprimer ce produit ?');" style="display:inline;">
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <button type="submit" class="btn-admin-pill text-danger border-0 bg-transparent">Supprimer</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

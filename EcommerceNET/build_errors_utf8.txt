@@ -1,0 +1,17 @@
+  Identification des projets +· restaurer...
+  Tous les projets sont +· jour pour la restauration.
+C:\Program Files\dotnet\sdk\10.0.100-rc.2.25502.107\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.RuntimeIdentifierInference.targets(351,5): message NETSDK1057: vous utilisez une version d'aper+∫u de .NET. Voir-·: https://aka.ms/dotnet-support-policy [C:\Users\PC-BADR\source\repos\EcommerceNET\EcommerceNET\EcommerceNET.csproj]
+C:\Users\PC-BADR\source\repos\EcommerceNET\EcommerceNET\Views\Home\Acheter.cshtml(167,54): warning CS8604: Existence possible d'un argument de r+Æf+Ærence null pour le param+øtre 'source' dans 'IEnumerable<Produit> Enumerable.Where<Produit>(IEnumerable<Produit> source, Func<Produit, bool> predicate)'. [C:\Users\PC-BADR\source\repos\EcommerceNET\EcommerceNET\EcommerceNET.csproj]
+C:\Users\PC-BADR\source\repos\EcommerceNET\EcommerceNET\Views\Home\Acheter.cshtml(197,35): warning CS8604: Existence possible d'un argument de r+Æf+Ærence null pour le param+øtre 'source' dans 'bool Enumerable.Any<Produit>(IEnumerable<Produit> source, Func<Produit, bool> predicate)'. [C:\Users\PC-BADR\source\repos\EcommerceNET\EcommerceNET\EcommerceNET.csproj]
+C:\Users\PC-BADR\source\repos\EcommerceNET\EcommerceNET\Controllers\CommandeController.cs(38,17): error CS0200: Impossible d'assigner la propri+Æt+Æ ou l'indexeur 'PanierViewModel.Total' -- il est en lecture seule [C:\Users\PC-BADR\source\repos\EcommerceNET\EcommerceNET\EcommerceNET.csproj]
+
++ÎCHEC de la build.
+
+C:\Users\PC-BADR\source\repos\EcommerceNET\EcommerceNET\Views\Home\Acheter.cshtml(167,54): warning CS8604: Existence possible d'un argument de r+Æf+Ærence null pour le param+øtre 'source' dans 'IEnumerable<Produit> Enumerable.Where<Produit>(IEnumerable<Produit> source, Func<Produit, bool> predicate)'. [C:\Users\PC-BADR\source\repos\EcommerceNET\EcommerceNET\EcommerceNET.csproj]
+C:\Users\PC-BADR\source\repos\EcommerceNET\EcommerceNET\Views\Home\Acheter.cshtml(197,35): warning CS8604: Existence possible d'un argument de r+Æf+Ærence null pour le param+øtre 'source' dans 'bool Enumerable.Any<Produit>(IEnumerable<Produit> source, Func<Produit, bool> predicate)'. [C:\Users\PC-BADR\source\repos\EcommerceNET\EcommerceNET\EcommerceNET.csproj]
+C:\Users\PC-BADR\source\repos\EcommerceNET\EcommerceNET\Controllers\CommandeController.cs(38,17): error CS0200: Impossible d'assigner la propri+Æt+Æ ou l'indexeur 'PanierViewModel.Total' -- il est en lecture seule [C:\Users\PC-BADR\source\repos\EcommerceNET\EcommerceNET\EcommerceNET.csproj]
+    2 Avertissement(s)
+    1 Erreur(s)
+
+Temps +Æcoul+Æ 00:00:02.81
+

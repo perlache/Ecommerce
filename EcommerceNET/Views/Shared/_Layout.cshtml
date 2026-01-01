@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EcommerceNET</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/EcommerceNET.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container d-flex justify-content-between align-items-center">
+                <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                    SmartStore
+                </a>
+                
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon" style="width: 1rem; height: 1rem;"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                    <ul class="navbar-nav gap-lg-1">
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-pro" href="/Store">Store</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-pro" href="#">Mac</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-pro" href="#">iPad</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-pro" href="#">iPhone</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-pro" href="#">Watch</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-pro" href="#">AirPods</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-pro" href="#">Accessoires</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <a class="header-icon" href="#"><i class="bi bi-search"></i></a>
+                    
+                    @if (Context.Session.GetInt32("UserId").HasValue)
+                    {
+                        <div class="dropdown">
+                            <a class="header-icon" href="#" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile">Mon profil</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="Logout">Déconnexion</a></li>
+                            </ul>
+                        </div>
+                    }
+                    else
+                    {
+                        <a class="header-icon" asp-controller="Account" asp-action="Login" title="Connexion">
+                            <i class="bi bi-person"></i>
+                        </a>
+                    }
+                    
+                    <a class="header-icon" asp-controller="Panier" asp-action="Index">
+                        <i class="bi bi-bag"></i>
+                        <span id="cart-badge" class="cart-badge-pro" style="display:none;">0</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer-pro">
+        <div class="container">
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-4">
+                <!-- Column 1: Boutique -->
+                <div class="col">
+                    <h3 class="footer-section-title">Boutique</h3>
+                    <ul class="footer-list">
+                        <li><a href="/Store" class="footer-link">Boutique</a></li>
+                        <li><a href="/Store" class="footer-link">Mac</a></li>
+                        <li><a href="/Store" class="footer-link">iPad</a></li>
+                        <li><a href="/Store" class="footer-link">iPhone</a></li>
+                        <li><a href="/Store" class="footer-link">Watch</a></li>
+                        <li><a href="/Store" class="footer-link">Vision</a></li>
+                        <li><a href="/Store" class="footer-link">AirPods</a></li>
+                        <li><a href="/Store" class="footer-link">TV & Maison</a></li>
+                        <li><a href="/Store" class="footer-link">AirTag</a></li>
+                        <li><a href="/Store" class="footer-link">Accessoires</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Portefeuille & Divertissement -->
+                <div class="col">
+                    <h3 class="footer-section-title">Portefeuille Apple</h3>
+                    <ul class="footer-list">
+                        <li><a href="#" class="footer-link">Portefeuille</a></li>
+                        <li><a href="#" class="footer-link">Apple Card</a></li>
+                        <li><a href="#" class="footer-link">Apple Pay</a></li>
+                        <li><a href="#" class="footer-link">Apple Cash</a></li>
+                    </ul>
+                    <h3 class="footer-section-title">Divertissement</h3>
+                    <ul class="footer-list">
+                        <li><a href="#" class="footer-link">Apple One</a></li>
+                        <li><a href="#" class="footer-link">Apple TV+</a></li>
+                        <li><a href="#" class="footer-link">Apple Music</a></li>
+                        <li><a href="#" class="footer-link">Apple Arcade</a></li>
+                        <li><a href="#" class="footer-link">Apple Fitness+</a></li>
+                        <li><a href="#" class="footer-link">Apple News+</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Apple Store -->
+                <div class="col">
+                    <h3 class="footer-section-title">Apple Store</h3>
+                    <ul class="footer-list">
+                        <li><a href="#" class="footer-link">Trouver un magasin</a></li>
+                        <li><a href="#" class="footer-link">Bar Génie</a></li>
+                        <li><a href="#" class="footer-link">Aujourd'hui chez Apple</a></li>
+                        <li><a href="#" class="footer-link">Réserves de groupe</a></li>
+                        <li><a href="#" class="footer-link">Apple Camp</a></li>
+                        <li><a href="#" class="footer-link">Application Apple Store</a></li>
+                        <li><a href="#" class="footer-link">Certifié reconditionné</a></li>
+                        <li><a href="#" class="footer-link">Statut de la commande</a></li>
+                        <li><a href="#" class="footer-link">Aide aux achats</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Pour le business / Education / Santé -->
+                <div class="col">
+                    <h3 class="footer-section-title">Pour l'éducation</h3>
+                    <ul class="footer-list">
+                        <li><a href="#" class="footer-link">Apple et l'éducation</a></li>
+                        <li><a href="#" class="footer-link">Le cycle universitaire</a></li>
+                    </ul>
+                    <h3 class="footer-section-title">Pour la santé</h3>
+                    <ul class="footer-list">
+                        <li><a href="#" class="footer-link">Apple et la santé</a></li>
+                        <li><a href="#" class="footer-link">La santé sur Apple Watch</a></li>
+                    </ul>
+                    <h3 class="footer-section-title">Pour le gouvernement</h3>
+                    <ul class="footer-list">
+                        <li><a href="#" class="footer-link">Apple et gouvernement</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 5: Valeurs Apple -->
+                <div class="col">
+                    <h3 class="footer-section-title">Valeurs Apple</h3>
+                    <ul class="footer-list">
+                        <li><a href="#" class="footer-link">Accessibilité</a></li>
+                        <li><a href="#" class="footer-link">Éducation</a></li>
+                        <li><a href="#" class="footer-link">Environnement</a></li>
+                        <li><a href="#" class="footer-link">Inclusion et diversité</a></li>
+                        <li><a href="#" class="footer-link">Confidentialité</a></li>
+                    </ul>
+                    <h3 class="footer-section-title">À propos d'Apple</h3>
+                    <ul class="footer-list">
+                        <li><a href="#" class="footer-link">Newsroom</a></li>
+                        <li><a href="#" class="footer-link">Leadership d'Apple</a></li>
+                        <li><a href="#" class="footer-link">Opportunités de carrière</a></li>
+                        <li><a href="#" class="footer-link">Investisseurs</a></li>
+                        <li><a href="#" class="footer-link">Éthique et conformité</a></li>
+                        <li><a href="#" class="footer-link">Événements</a></li>
+                        <li><a href="#" class="footer-link">Contactez Apple</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        <span>Copyright © 2025 SmartStore Inc. Tous droits réservés.</span>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end footer-links">
+                        <a asp-controller="Home" asp-action="Privacy">Engagement de confidentialité</a>
+                        <a href="#">Utilisation des cookies</a>
+                        <a href="#">Conditions d'utilisation</a>
+                        <a href="#">Ventes et remboursements</a>
+                        <a href="#">Mentions légales</a>
+                        <a href="#">Plan du site</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('/Panier/GetCartCount')
+                .then(response => response.json())
+                .then(data => {
+                    const badge = document.getElementById('cart-badge');
+                    if (badge && data.count > 0) {
+                        badge.textContent = data.count;
+                        badge.style.display = 'inline-block';
+                    }
+                });
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

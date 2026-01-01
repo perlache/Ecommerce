@@ -1,0 +1,126 @@
+﻿@model IEnumerable<EcommerceNET.Models.Produit>
+@{
+    ViewData["Title"] = "Nos Produits - SmartStore";
+}
+
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #1d1d1f 0%, #000000 100%);
+        --glass-bg: rgba(255, 255, 255, 0.7);
+        --glass-border: rgba(255, 255, 255, 0.4);
+        --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    }
+
+    .glass-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid var(--glass-border);
+        border-radius: 1.5rem;
+        box-shadow: var(--card-shadow);
+        transition: transform 0.3s ease;
+    }
+
+    .glass-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .product-img {
+        height: 200px;
+        object-fit: contain;
+        padding: 1.5rem;
+    }
+
+    .price-tag {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #1d1d1f;
+    }
+</style>
+
+<div class="container mt-5 pt-4">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h1 class="fw-bold">Nos Produits</h1>
+        <div class="d-flex gap-3">
+            <select class="form-select glass-card border-0" id="categorieFilter" style="width: 200px;">
+                <option value="">Toutes les catégories</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row g-4" id="products-container">
+        @foreach (var produit in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="glass-card h-100 d-flex flex-column">
+                    <img src="@Url.Content(produit.ImageUrl ?? "/images/default.jpg")" class="product-img img-fluid" alt="@produit.Nom">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <h5 class="fw-bold mb-2">@produit.Nom</h5>
+                        <p class="text-muted small mb-4">@produit.DescriptionCourte</p>
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            <div class="price-tag">@produit.Prix.ToString("C")</div>
+                            <div class="d-flex gap-2">
+                                <a asp-action="Details" asp-route-id="@produit.Id" class="btn btn-outline-primary rounded-pill btn-sm px-3">Détails</a>
+                                <button class="btn btn-primary rounded-pill btn-sm px-3 add-to-cart" data-id="@produit.Id">
+                                    <i class="bi bi-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Charger les catégories pour le filtre
+            fetch('/api/categories')
+                .then(response => response.json())
+                .then(categories => {
+                    const select = document.getElementById('categorieFilter');
+                    categories.forEach(cat => {
+                        const option = document.createElement('option');
+                        option.value = cat.id;
+                        option.textContent = cat.nom;
+                        select.appendChild(option);
+                    });
+                });
+
+            // Gestion du filtre
+            document.getElementById('categorieFilter').addEventListener('change', function() {
+                const catId = this.value;
+                window.location.href = catId ? `/Produits?categorieId=${catId}` : '/Produits';
+            });
+
+            // Gestion ajout panier
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.dataset.id;
+                    addToCart(productId);
+                });
+            });
+        });
+
+        function addToCart(productId) {
+            fetch('/Panier/Ajouter', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ produitId: productId, quantite: 1 })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const badge = document.getElementById('cart-badge');
+                    if (badge) {
+                        badge.textContent = data.cartCount;
+                        badge.style.display = data.cartCount > 0 ? 'inline-block' : 'none';
+                    }
+                    alert('Produit ajouté au panier !');
+                }
+            });
+        }
+    </script>
+}

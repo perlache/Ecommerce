@@ -1,0 +1,258 @@
+@model EcommerceNET.Models.User
+@{
+    ViewData["Title"] = "Modifier mon profil";
+}
+
+<style>
+    .edit-container {
+        max-width: 700px;
+        margin: 3rem auto;
+        padding: 0 1rem;
+    }
+
+    .edit-card {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    .edit-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+
+    .edit-header h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1d1d1f;
+        margin-bottom: 0.5rem;
+    }
+
+    .edit-header p {
+        color: #86868b;
+        font-size: 0.95rem;
+    }
+
+    .form-section {
+        margin-bottom: 2rem;
+    }
+
+    .form-section h2 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #1d1d1f;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid #f5f5f7;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: #1d1d1f;
+        font-size: 0.95rem;
+    }
+
+    .form-control-edit {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        border: 2px solid #e5e5e7;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: white;
+    }
+
+    .form-control-edit:focus {
+        outline: none;
+        border-color: #0071e3;
+        box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+    }
+
+    .form-control-edit:disabled {
+        background: #f5f5f7;
+        color: #86868b;
+        cursor: not-allowed;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .btn-save {
+        flex: 1;
+        padding: 1rem;
+        background: linear-gradient(135deg, #0071e3 0%, #005bb5 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-save:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 113, 227, 0.3);
+    }
+
+    .btn-cancel {
+        flex: 1;
+        padding: 1rem;
+        background: #f5f5f7;
+        color: #1d1d1f;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .btn-cancel:hover {
+        background: #e5e5e7;
+        color: #1d1d1f;
+    }
+
+    .text-validation-summary-errors {
+        color: #c53030;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+    }
+
+    .alert-info {
+        background: #e3f2fd;
+        border: 1px solid #90caf9;
+        color: #1976d2;
+        padding: 0.875rem 1rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 576px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+        
+        .btn-group {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="edit-container">
+    <div class="edit-card">
+        <div class="edit-header">
+            <h1>Modifier mon profil</h1>
+            <p>Mettez à jour vos informations personnelles</p>
+        </div>
+
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="Email" />
+            <input type="hidden" asp-for="MotDePasse" />
+            <input type="hidden" asp-for="DateInscription" />
+            <input type="hidden" asp-for="DerniereConnexion" />
+            <input type="hidden" asp-for="EstActif" />
+
+            <div class="alert-info">
+                <i class="bi bi-info-circle"></i> L'email ne peut pas être modifié. Contactez le support si nécessaire.
+            </div>
+
+            <div class="form-section">
+                <h2>Informations personnelles</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="Prenom" class="form-label">Prénom</label>
+                        <input asp-for="Prenom" class="form-control-edit" />
+                        <span asp-validation-for="Prenom" class="text-validation-summary-errors"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Nom" class="form-label">Nom</label>
+                        <input asp-for="Nom" class="form-control-edit" />
+                        <span asp-validation-for="Nom" class="text-validation-summary-errors"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control-edit" disabled />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Telephone" class="form-label">Téléphone</label>
+                        <input asp-for="Telephone" class="form-control-edit" type="tel" />
+                        <span asp-validation-for="Telephone" class="text-validation-summary-errors"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Adresse de livraison</h2>
+
+                <div class="form-group">
+                    <label asp-for="Adresse" class="form-label">Adresse</label>
+                    <input asp-for="Adresse" class="form-control-edit" placeholder="123 Rue de la Paix" />
+                    <span asp-validation-for="Adresse" class="text-validation-summary-errors"></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="Ville" class="form-label">Ville</label>
+                        <input asp-for="Ville" class="form-control-edit" placeholder="Paris" />
+                        <span asp-validation-for="Ville" class="text-validation-summary-errors"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="CodePostal" class="form-label">Code postal</label>
+                        <input asp-for="CodePostal" class="form-control-edit" placeholder="75001" />
+                        <span asp-validation-for="CodePostal" class="text-validation-summary-errors"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Pays" class="form-label">Pays</label>
+                    <input asp-for="Pays" class="form-control-edit" placeholder="France" />
+                    <span asp-validation-for="Pays" class="text-validation-summary-errors"></span>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <a asp-action="Profile" class="btn-cancel">
+                    <i class="bi bi-x-circle"></i>&nbsp; Annuler
+                </a>
+                <button type="submit" class="btn-save">
+                    <i class="bi bi-check-circle"></i>&nbsp; Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

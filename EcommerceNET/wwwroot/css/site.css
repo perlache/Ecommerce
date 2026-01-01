@@ -1,0 +1,435 @@
+:root {
+  --primary-color: #1d1d1f;
+  --primary-hover: #000000;
+  --secondary-color: #86868b;
+  --background-color: #f5f5f7;
+  --card-background: #ffffff;
+  --text-primary: #1d1d1f;
+  --text-secondary: #86868b;
+  --border-radius: 20px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --nav-height: 52px;
+}
+
+body {
+  font-family: 'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--background-color);
+  margin-bottom: 0;
+}
+
+/* Navbar Style Updates */
+.navbar {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  height: 48px !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.navbar-brand {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: 1.1rem;
+  color: var(--text-primary) !important;
+}
+
+.nav-link-pro {
+  color: rgba(0, 0, 0, 0.7) !important;
+  font-size: 0.75rem;
+  font-weight: 400;
+  padding: 0 12px !important;
+  transition: color 0.2s ease;
+  letter-spacing: -0.01em;
+}
+
+.nav-link-pro:hover {
+  color: #000 !important;
+}
+
+.header-icon {
+  font-size: 1rem;
+  color: rgba(0, 0, 0, 0.7);
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.header-icon:hover {
+  color: #000;
+}
+
+.cart-badge-pro {
+  font-size: 0.6rem;
+  padding: 2px 5px;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  min-width: 14px;
+  text-align: center;
+}
+
+.btn-admin-pill {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.05);
+  color: #000 !important;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.btn-admin-pill:hover {
+  background: #000;
+  color: #fff !important;
+}
+
+/* Hero Section */
+.hero-section {
+  background: #000;
+  color: white;
+  border-radius: 24px;
+  padding: 80px 40px;
+  margin: 20px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #fff, #888);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  color: #86868b;
+  margin-bottom: 30px;
+}
+
+/* Cards */
+.card-product {
+  background: var(--card-background);
+  border-radius: var(--border-radius);
+  border: none;
+  padding: 24px;
+  height: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.card-product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.product-image-container {
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.product-image {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.card-product:hover .product-image {
+  transform: scale(1.05);
+}
+
+.product-category {
+  font-size: 0.8rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.product-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.product-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* SmartStore Apple-Style Buttons */
+.btn-pro {
+  padding: 0.8rem 2.2rem;
+  border-radius: 50px;
+  /* Pill shape */
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-pro-primary {
+  background: var(--primary-color);
+  color: #fff !important;
+  border: none;
+}
+
+.btn-pro-primary:hover {
+  background: var(--primary-hover);
+  opacity: 0.9;
+}
+
+.btn-pro-secondary {
+  background: transparent;
+  color: var(--primary-color) !important;
+  border: 1px solid var(--primary-color);
+}
+
+.btn-pro-secondary:hover {
+  background: rgba(29, 29, 31, 0.05);
+}
+
+.btn-primary {
+  background-color: var(--primary-color) !important;
+  border-radius: 50px !important;
+  padding: 10px 24px !important;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: none !important;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover) !important;
+  opacity: 0.9;
+}
+
+/* Utilities */
+.text-gradient {
+  background: linear-gradient(90deg, #1d1d1f, #86868b);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  text-align: center;
+
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+  }
+}
+
+/* Footer Pro Styles */
+.footer-pro {
+  background-color: #f5f5f7;
+  color: #1d1d1f;
+  font-size: 12px;
+  padding: 50px 0 30px;
+  border-top: 1px solid #d2d2d7;
+}
+
+.footer-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #1d1d1f;
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 24px;
+}
+
+.footer-list li {
+  margin-bottom: 8px;
+}
+
+.footer-link {
+  color: #424245;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #1d1d1f;
+  text-decoration: underline;
+}
+
+/* Admin Section Styles */
+.admin-card {
+  background: #fff;
+  border-radius: 16px;
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  padding: 24px;
+  height: 100%;
+  transition: transform 0.2s ease;
+}
+
+.admin-card:hover {
+  transform: translateY(-2px);
+}
+
+.admin-stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 10px 0 5px;
+}
+
+.admin-stat-label {
+  color: #86868b;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.admin-table th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #86868b;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  border: none;
+}
+
+.admin-table tr {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.admin-table td {
+  padding: 16px;
+  border-top: 1px solid #f5f5f7;
+  border-bottom: 1px solid #f5f5f7;
+  font-size: 0.9rem;
+}
+
+.admin-table tr td:first-child {
+  border-left: 1px solid #f5f5f7;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.admin-table tr td:last-child {
+  border-right: 1px solid #f5f5f7;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.badge-status {
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-status-pending {
+  background: #fff4e5;
+  color: #b76e00;
+}
+
+.badge-status-shipped {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.badge-status-delivered {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.admin-sidebar {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  height: calc(100vh - 100px);
+  position: sticky;
+  top: 80px;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: #1d1d1f;
+  text-decoration: none;
+  border-radius: 10px;
+  margin-bottom: 4px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.admin-nav-link:hover,
+.admin-nav-link.active {
+  background: #f5f5f7;
+  color: #000;
+}
+
+.admin-nav-link i {
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+
+.footer-bottom {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #d2d2d7;
+  color: #6e6e73;
+}
+
+.footer-bottom a {
+  color: #424245;
+  text-decoration: none;
+  margin-right: 15px;
+}
+
+.footer-bottom a:hover {
+  text-decoration: underline;
+}

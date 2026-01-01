@@ -1,0 +1,304 @@
+@model IEnumerable<EcommerceNET.Models.Categorie>
+@{
+    ViewData["Title"] = "SmartStore - Boutique";
+}
+
+<style>
+    :root {
+        --primary-color: #1d1d1f;
+        --glass-bg: #fff;
+        --glass-border: rgba(0, 0, 0, 0.1);
+        --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        --accent-orange: #ff6b35;
+    }
+
+    .nav-pills .nav-link {
+        color: #1d1d1f;
+        background: #f5f5f7;
+        border-radius: 12px;
+        padding: 10px 20px;
+        margin-bottom: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+
+    .nav-pills .nav-link.active {
+        background: var(--primary-color) !important;
+        color: #fff !important;
+        transform: scale(1.02);
+    }
+
+    .nav-pills .nav-link:hover:not(.active) {
+        background: #e8e8ed;
+        color: #000;
+    }
+
+    body {
+        background: #f8fafc;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    .shop-header {
+        position: relative;
+        height: 50vh;
+        min-height: 400px;
+        overflow: hidden;
+        border-radius: 0 0 3rem 3rem;
+        margin-bottom: -4rem;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: url('https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&q=80&w=1920') center/cover no-repeat;
+    }
+
+    .video-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.5) 100%);
+        z-index: 1;
+    }
+
+    .shop-header-content {
+        z-index: 2;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .glass-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid var(--glass-border);
+        border-radius: 1.5rem;
+        box-shadow: var(--card-shadow);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.2);
+    }
+
+    .product-img-wrapper {
+        position: relative;
+        padding: 1.5rem;
+        background: #fff;
+        border-radius: 1.5rem 1.5rem 0 0;
+        overflow: hidden;
+    }
+
+    .product-img {
+        height: 250px;
+        object-fit: contain;
+        transition: transform 0.5s ease;
+    }
+
+    .glass-card:hover .product-img {
+        transform: scale(1.05);
+    }
+
+    .category-badge {
+        background: rgba(29, 29, 31, 0.08);
+        color: var(--primary-color);
+        border-radius: 2rem;
+        padding: 0.25rem 1rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .price-tag {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+    .btn-buy {
+        background: var(--primary-gradient);
+        border: none;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 1rem;
+        font-weight: 600;
+        transition: opacity 0.3s ease;
+    }
+
+    .btn-buy:hover {
+        opacity: 0.9;
+        color: white;
+    }
+
+    .nav-pills .nav-link {
+        color: #475569;
+        border-radius: 1rem;
+        margin-bottom: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .nav-pills .nav-link.active {
+        background: var(--primary-gradient);
+        color: white;
+    }
+</style>
+
+<div class="shop-header text-center">
+    <video autoplay muted loop playsinline class="video-background">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-circuit-board-animation-1555-large.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+    <div class="container shop-header-content">
+        <h1 class="display-3 fw-bold mb-2">Découvrez la Technologie</h1>
+        <p class="lead opacity-90">Le meilleur de l'innovation, sélectionné pour vous.</p>
+        <div class="mt-4">
+            <span class="badge rounded-pill bg-light text-dark px-3 py-2">Qualité Premium</span>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5 pt-5 pb-5">
+    <div class="row">
+        <!-- Sidebar Navigation -->
+        <div class="col-lg-3 mb-4">
+            <div class="glass-card p-4 position-sticky" style="top: 2rem;">
+                <h5 class="fw-bold mb-4">Catégories</h5>
+                <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                    <button class="nav-link active text-start" id="v-pills-all-tab" data-bs-toggle="pill" data-bs-target="#v-pills-all" type="button" role="tab">
+                        Tout voir
+                    </button>
+                    @foreach (var cat in Model)
+                    {
+                        <button class="nav-link text-start" id="v-pills-@cat.Id-tab" data-bs-toggle="pill" data-bs-target="#v-pills-@cat.Id" type="button" role="tab">
+                            @cat.Nom
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Product Grid -->
+        <div class="col-lg-9">
+            <div class="tab-content" id="v-pills-tabContent">
+                <!-- All Products Tab -->
+                <div class="tab-pane fade show active" id="v-pills-all" role="tabpanel">
+                    <div class="row g-4">
+                        @foreach (var cat in Model)
+                        {
+                            @foreach (var produit in cat.Produits.Where(p => p.EstActif))
+                            {
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="glass-card h-100 d-flex flex-column">
+                                        <div class="product-img-wrapper text-center">
+                                            <img src="@Url.Content(produit.ImageUrl ?? "/images/default.jpg")" alt="@produit.Nom" class="product-img img-fluid">
+                                        </div>
+                                        <div class="card-body p-4 pt-2">
+                                            <span class="category-badge mb-2 d-inline-block">@cat.Nom</span>
+                                            <h5 class="fw-bold mb-2">@produit.Nom</h5>
+                                            <p class="text-muted small mb-4">@produit.DescriptionCourte</p>
+                                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                                <div class="price-tag">@produit.Prix.ToString("C")</div>
+                                                <button class="btn-pro btn-pro-primary add-to-cart" data-id="@produit.Id">
+                                                    Acheter
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+
+                <!-- Category Specific Tabs -->
+                @foreach (var cat in Model)
+                {
+                    <div class="tab-pane fade" id="v-pills-@cat.Id" role="tabpanel">
+                        <div class="row g-4">
+                            @if (!cat.Produits.Any(p => p.EstActif))
+                            {
+                                <div class="col-12 text-center py-5">
+                                    <p class="text-muted">Aucun produit disponible dans cette catégorie.</p>
+                                </div>
+                            }
+                            @foreach (var produit in cat.Produits.Where(p => p.EstActif))
+                            {
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="glass-card h-100 d-flex flex-column">
+                                        <div class="product-img-wrapper text-center">
+                                            <img src="@Url.Content(produit.ImageUrl ?? "/images/default.jpg")" alt="@produit.Nom" class="product-img img-fluid">
+                                        </div>
+                                        <div class="card-body p-4 pt-2">
+                                            <span class="category-badge mb-2 d-inline-block">@cat.Nom</span>
+                                            <h5 class="fw-bold mb-2">@produit.Nom</h5>
+                                            <p class="text-muted small mb-4">@produit.DescriptionCourte</p>
+                                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                                <div class="price-tag">@produit.Prix.ToString("C")</div>
+                                                <button class="btn-pro btn-pro-primary add-to-cart" data-id="@produit.Id">
+                                                    Acheter
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gestion ajout panier (connecting to PanierController logic)
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.dataset.id;
+                    addToCart(productId);
+                });
+            });
+        });
+
+        function addToCart(productId) {
+            fetch('/Panier/Ajouter', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ produitId: productId, quantite: 1 })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Update cart count in Layout if badge exists
+                    const badge = document.getElementById('cart-badge');
+                    if (badge) {
+                        badge.textContent = data.cartCount;
+                        badge.style.display = data.cartCount > 0 ? 'inline-block' : 'none';
+                    }
+                    showNotification('Produit ajouté au panier !');
+                }
+            })
+            .catch(error => {
+                console.error('Error adding to cart:', error);
+                showNotification('Erreur lors de l\'ajout au panier', 'danger');
+            });
+        }
+
+        function showNotification(message, type = 'success') {
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} glass-card position-fixed top-0 end-0 m-4`;
+            alert.style.zIndex = '1050';
+            alert.style.border = 'none';
+            alert.style.color = type === 'success' ? '#065f46' : '#991b1b';
+            alert.style.background = type === 'success' ? 'rgba(209, 250, 229, 0.9)' : 'rgba(254, 226, 226, 0.9)';
+            alert.textContent = message;
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 3000);
+        }
+    </script>
+}

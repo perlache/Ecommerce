@@ -1,0 +1,260 @@
+﻿@model IEnumerable<EcommerceNET.Models.Produit>
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<style>
+    .hero-section {
+        position: relative;
+        height: 85vh;
+        min-height: 600px;
+        background: #000 url('https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=2560') center/cover no-repeat;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 40px;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @@keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+        100% { transform: translateY(0px); }
+    }
+
+    .hero-title {
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.8rem;
+        color: #fff;
+        text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .hero-subtitle {
+        font-size: clamp(1.2rem, 3vw, 1.8rem);
+        font-weight: 400;
+        margin-bottom: 2.5rem;
+        color: rgba(255,255,255,0.9);
+        text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* Two-Up Highlights Layout */
+    .highlights-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 12px;
+        background: #fff;
+    }
+
+    @@media (max-width: 768px) {
+        .highlights-container {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .highlight-card {
+        position: relative;
+        height: 620px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 60px 20px 0;
+        text-align: center;
+        text-decoration: none;
+        color: #1d1d1f;
+        transition: all 0.3s ease;
+    }
+
+    .highlight-card:hover {
+        opacity: 0.98;
+        transform: scale(1.01);
+    }
+
+    .highlight-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        letter-spacing: -0.01em;
+    }
+
+    .highlight-subtitle {
+        font-size: 1.15rem;
+        margin-bottom: 18px;
+        max-width: 85%;
+        line-height: 1.3;
+    }
+
+    .highlight-link {
+        font-size: 1.1rem;
+        color: #0066cc;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .highlight-link:hover {
+        text-decoration: underline;
+    }
+
+    .highlight-img-wrapper {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        pointer-events: none;
+    }
+
+    .highlight-img {
+        max-height: 350px;
+        width: 85%;
+        object-fit: contain;
+    }
+
+    /* Specific Styles for Reference Panels */
+    .bg-ipad {
+        background: #fbfbfd;
+    }
+    .bg-watch {
+        background: #f5f5f7;
+    }
+
+    .text-blue {
+        color: #0071e3;
+    }
+
+    .card-product {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card-product:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.12) !important;
+    }
+
+    .highlight-btns {
+        display: flex;
+        gap: 15px;
+        z-index: 5;
+    }
+</style>
+
+<!-- Main Hero Section -->
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">iPhone 15 Pro</h1>
+        <p class="hero-subtitle">Titane. Si robuste. Si léger. Si Pro.</p>
+        <div class="highlight-btns justify-content-center">
+            <a href="/Store" class="btn-pro btn-pro-primary">En savoir plus</a>
+            <a href="/Store" class="btn-pro btn-pro-secondary border-white text-white">Acheter</a>
+        </div>
+    </div>
+</div>
+
+<!-- Apple Style Two-Up Highlights -->
+<div class="highlights-container">
+    <!-- iPad Highlights -->
+    <div class="highlight-card bg-ipad">
+        <h2 class="highlight-title">iPad air</h2>
+        <p class="highlight-subtitle">Maintenant suralimenté par la puce M3.</p>
+        <div class="highlight-btns">
+            <a href="/Produits/Details/10" class="btn-pro btn-pro-primary">Pour en savoir plus</a>
+            <a href="/Store" class="btn-pro btn-pro-secondary">Acheter</a>
+        </div>
+        <div class="highlight-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=800" alt="iPad Air" class="highlight-img">
+        </div>
+    </div>
+
+    <!-- Watch Highlights -->
+    <div class="highlight-card bg-watch">
+        <h2 class="highlight-title">WATCH <span class="text-secondary opacity-75">SERIES 11</span></h2>
+        <p class="highlight-subtitle">La façon ultime de surveiller votre santé.</p>
+        <div class="highlight-btns">
+            <a href="/Produits/Details/11" class="btn-pro btn-pro-primary">Pour en savoir plus</a>
+            <a href="/Store" class="btn-pro btn-pro-secondary">Acheter</a>
+        </div>
+        <div class="highlight-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?q=80&w=800" alt="Apple Watch" class="highlight-img">
+        </div>
+    </div>
+</div>
+
+<!-- Bento Section for AirPods -->
+<div class="container-fluid p-3">
+    <div class="row g-3">
+        <!-- AirPods Pro -->
+        <div class="col-md-6">
+            <div class="highlight-card" style="height: 500px; background: #000; color: #fff; border-radius: 28px;">
+                <div class="p-5 d-flex flex-column align-items-center">
+                    <span class="text-uppercase small fw-bold mb-2" style="color: #f5f5f7; opacity: 0.8;">Accessoires</span>
+                    <h2 class="highlight-title" style="color: #fff;">AirPods Pro <span class="opacity-50">(2ᵉ gén)</span></h2>
+                    <p class="highlight-subtitle" style="color: #f5f5f7;">Une redéfinition du son.</p>
+                    <div class="highlight-btns">
+                        <a href="/Produits/Details/7" class="btn-pro btn-pro-primary" style="background: #fff; color: #000;">En savoir plus</a>
+                        <a href="/Store" class="btn-pro btn-pro-secondary border-white text-white">Acheter</a>
+                    </div>
+                </div>
+                <div class="highlight-img-wrapper" style="bottom: -20px;">
+                    <img src="/images/products/airpods-pro-2.png" alt="AirPods Pro" class="highlight-img" style="max-height: 250px; filter: drop-shadow(0 0 20px rgba(255,255,255,0.1));">
+                </div>
+            </div>
+        </div>
+        <!-- AirPods 3 -->
+        <div class="col-md-6">
+            <div class="highlight-card" style="height: 500px; background: #f5f5f7; color: #1d1d1f; border-radius: 28px;">
+                <div class="p-5 d-flex flex-column align-items-center">
+                    <span class="text-uppercase small fw-bold mb-2" style="color: #86868b; opacity: 0.8;">Accessoires</span>
+                    <h2 class="highlight-title">AirPods <span class="text-secondary opacity-50">(3ᵉ gén)</span></h2>
+                    <p class="highlight-subtitle">Tout frais. Tout magique.</p>
+                    <div class="highlight-btns">
+                        <a href="/Produits/Details/8" class="btn-pro btn-pro-primary">En savoir plus</a>
+                        <a href="/Store" class="btn-pro btn-pro-secondary">Acheter</a>
+                    </div>
+                </div>
+                <div class="highlight-img-wrapper" style="bottom: 0px;">
+                    <img src="/images/products/airpods-3.png" alt="AirPods 3" class="highlight-img" style="max-height: 250px;">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="container py-5 mt-5">
+    <h2 class="text-center fw-bold mb-5" style="font-size: 2.5rem; letter-spacing: -0.01em;">Explorez toutes nos nouveautés.</h2>
+
+    <div class="row g-4">
+        @foreach (var produit in Model.Where(p => p.EstActif).Take(4))
+        {
+            <div class="col-12 col-md-6">
+                <div class="card card-product border-0 shadow-sm overflow-hidden" style="height: 500px; border-radius: 28px; background: #fff;">
+                    <div class="row h-100 g-0">
+                        <div class="col-6 p-5 text-start d-flex flex-column">
+                            <span class="text-uppercase small fw-bold text-muted mb-2">@produit.Categorie?.Nom</span>
+                            <h3 class="fw-bold mb-3">@produit.Nom</h3>
+                            <p class="text-muted small">@produit.DescriptionCourte</p>
+                            <div class="mt-auto">
+                                <div class="fs-4 fw-bold mb-3">@produit.Prix.ToString("C")</div>
+                                <a asp-controller="Produits" asp-action="Details" asp-route-id="@produit.Id" class="btn-pro btn-pro-primary">Découvrir</a>
+                            </div>
+                        </div>
+                        <div class="col-6 d-flex align-items-center justify-content-center p-4">
+                            <img src="@Url.Content(produit.ImageUrl ?? "/images/default.jpg")" class="img-fluid" style="max-height: 80%; object-fit: contain;" alt="@produit.Nom">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,220 @@
+﻿@model EcommerceNET.Models.PanierViewModel
+@{
+    ViewData["Title"] = "Mon Panier - SmartStore";
+}
+
+<style>
+    :root {
+        --primary-color: #0071e3;
+        --glass-bg: #fff;
+        --glass-border: rgba(0, 0, 0, 0.1);
+        --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    body {
+        background: #f8fafc;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    .glass-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--glass-border);
+        border-radius: 2rem;
+        box-shadow: var(--card-shadow);
+    }
+
+    .cart-item-img {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+        background: white;
+        border-radius: 1rem;
+        padding: 0.5rem;
+    }
+
+    .quantity-stepper {
+        display: flex;
+        align-items: center;
+        background: #f1f5f9;
+        border-radius: 1rem;
+        padding: 0.25rem;
+        width: fit-content;
+    }
+
+    .stepper-btn {
+        border: none;
+        background: transparent;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.75rem;
+        transition: background 0.2s;
+    }
+
+    .stepper-btn:hover {
+        background: white;
+    }
+
+    .quantity-input {
+        width: 40px;
+        border: none;
+        background: transparent;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    .btn-checkout {
+        background: var(--primary-color);
+        border: none;
+        color: white;
+        padding: 0.8rem 2rem;
+        border-radius: 50px;
+        font-weight: 500;
+        transition: opacity 0.2s;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-checkout:hover {
+        opacity: 0.9;
+        color: white;
+    }
+
+    .empty-cart-icon {
+        font-size: 4rem;
+        color: #1d1d1f;
+        opacity: 0.1;
+        margin-bottom: 2rem;
+    }
+</style>
+
+<div class="container mt-5 pt-5 pb-5">
+    <h1 class="fw-bold mb-5">Votre Panier</h1>
+
+    @if (Model.Items.Any())
+    {
+        <div class="row g-4">
+            <div class="col-lg-8">
+                @foreach (var item in Model.Items)
+                {
+                    <div class="glass-card p-4 mb-3 d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-4">
+                            <img src="@Url.Content(item.Produit.ImageUrl ?? "/images/default.jpg")" class="cart-item-img" alt="@item.Produit.Nom">
+                            <div>
+                                <h5 class="fw-bold mb-1">@item.Produit.Nom</h5>
+                                <p class="text-muted small mb-0">Prix unitaire: @item.Produit.Prix.ToString("C")</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-center gap-5">
+                            <div class="quantity-stepper">
+                                <button class="stepper-btn update-qty" data-id="@item.Id" data-delta="-1"><i class="bi bi-dash"></i></button>
+                                <input type="text" class="quantity-input" value="@item.Quantite" readonly>
+                                <button class="stepper-btn update-qty" data-id="@item.Id" data-delta="1"><i class="bi bi-plus"></i></button>
+                            </div>
+                            
+                            <div class="text-end" style="min-width: 100px;">
+                                <div class="fw-bold fs-5">@((item.Produit.Prix * item.Quantite).ToString("C"))</div>
+                                <button class="btn text-danger p-0 border-0 small remove-item" data-id="@item.Id">Supprimer</button>
+                            </div>
+                        </div>
+                    </div>
+                }
+                
+                <div class="mt-4">
+                    <a href="/Home/Acheter" class="btn btn-link text-dark text-decoration-none">
+                        <i class="bi bi-arrow-left me-2"></i>Continuer mes achats
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="glass-card p-4 sticky-top" style="top: 2rem;">
+                    <h4 class="fw-bold mb-4">Récapitulatif</h4>
+                    <div class="d-flex justify-content-between mb-3 text-muted">
+                        <span>Sous-total</span>
+                        <span>@Model.Total.ToString("C")</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3 text-muted">
+                        <span>Livraison</span>
+                        <span class="text-success fw-bold">Gratuit</span>
+                    </div>
+                    <hr class="my-4">
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="fs-5 fw-bold">Total</span>
+                        <span class="fs-4 fw-bold">@Model.Total.ToString("C")</span>
+                    </div>
+                    <a href="/Commande/Checkout" class="btn-pro btn-pro-primary w-100 mb-2">
+                        Passer la commande
+                    </a>
+                    <p class="text-center text-muted small mt-3">
+                        <i class="bi bi-shield-check me-2"></i>Paiement 100% sécurisé
+                    </p>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <div class="glass-card p-5 d-inline-block">
+                <i class="bi bi-cart-x empty-cart-icon"></i>
+                <h2 class="fw-bold mb-3">Votre panier est vide</h2>
+                <p class="text-muted mb-4">Il semble que vous n'ayez pas encore fait votre choix.</p>
+                <a href="/Home/Acheter" class="btn-pro btn-pro-primary px-5">
+                    Découvrir nos produits
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mise à jour quantité via steppers
+            document.querySelectorAll('.update-qty').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const itemId = this.dataset.id;
+                    const delta = parseInt(this.dataset.delta);
+                    const input = this.parentElement.querySelector('.quantity-input');
+                    let newQty = parseInt(input.value) + delta;
+                    
+                    if (newQty >= 1) {
+                        updateQuantity(itemId, newQty);
+                    }
+                });
+            });
+
+            // Suppression item
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = this.dataset.id;
+                    if (confirm('Voulez-vous supprimer cet article ?')) {
+                        removeItem(itemId);
+                    }
+                });
+            });
+        });
+
+        function updateQuantity(itemId, quantity) {
+            fetch('/Panier/UpdateQuantity', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ itemId: itemId, quantite: quantity })
+            }).then(() => location.reload());
+        }
+
+        function removeItem(itemId) {
+            fetch('/Panier/Remove', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ itemId: itemId })
+            }).then(() => location.reload());
+        }
+    </script>
+}

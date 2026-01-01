@@ -1,0 +1,79 @@
+@model EcommerceNET.Models.Commande
+@{
+    ViewData["Title"] = "Détails Commande #" + Model.Id;
+}
+
+<div class="container-fluid py-4">
+    <div class="mb-4">
+        <a asp-action="Orders" class="btn-admin-pill"><i class="bi bi-arrow-left me-2"></i>Retour aux commandes</a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="admin-card">
+                <div class="d-flex justify-content-between align-items-start mb-4">
+                    <div>
+                        <h2 class="fw-bold mb-1">Commande #@Model.Id</h2>
+                        <p class="text-secondary">Passée le @Model.DateCommande.ToString("dd MMMM yyyy à HH:mm")</p>
+                    </div>
+                    <span class="badge-status badge-status-delivered">Payée</span>
+                </div>
+
+                <div class="table-responsive mt-4">
+                    <table class="table admin-table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th class="text-center">Quantité</th>
+                                <th class="text-end">Prix</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var detail in Model.DetailsCommande)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-medium">@detail.Produit.Nom</div>
+                                        <small class="text-secondary">#@detail.ProduitId</small>
+                                    </td>
+                                    <td class="text-center">@detail.Quantite</td>
+                                    <td class="text-end">@detail.PrixUnitaire.ToString("C2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="2" class="text-end fw-bold py-3 fs-5">Total de la commande</td>
+                                <td class="text-end fw-bold py-3 fs-5 text-primary">@Model.Total.ToString("C2")</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="admin-card mb-4">
+                <h4 class="fw-bold mb-3">Informations Client</h4>
+                <div class="mb-4">
+                    <label class="text-secondary small text-uppercase fw-bold mb-1">Nom Complet</label>
+                    <div class="fw-medium">@Model.NomClient</div>
+                </div>
+                <div class="mb-4">
+                    <label class="text-secondary small text-uppercase fw-bold mb-1">Email</label>
+                    <div class="fw-medium">@Model.EmailClient</div>
+                </div>
+                <div class="mb-4">
+                    <label class="text-secondary small text-uppercase fw-bold mb-1">Adresse de livraison</label>
+                    <div class="fw-medium">@Model.AdresseLivraison, @Model.Ville @Model.CodePostal</div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <h4 class="fw-bold mb-3">Actions rapides</h4>
+                <button class="btn btn-pro btn-pro-primary w-100 mb-2">Marquer comme expédiée</button>
+                <button class="btn btn-pro btn-pro-secondary w-100">Imprimer la facture</button>
+            </div>
+        </div>
+    </div>
+</div>
